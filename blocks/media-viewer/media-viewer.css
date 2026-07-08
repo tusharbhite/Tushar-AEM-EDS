@@ -3,310 +3,308 @@
 /* ═══════════════════════════════════════════════════
    0. OVERRIDE AEM BOILERPLATE CONTAINERS
    ═══════════════════════════════════════════════════ */
-.section.media-viewer-container,
-.section > div.media-viewer-wrapper {
-  max-width: 100% !important;
-  padding: 0 !important;
-  margin: 0 !important;
+body .section.media-viewer-container,
+body .section > div.media-viewer-wrapper {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
 }
 
 /* Root Block Container Box */
-.media-viewer {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 3rem !important;
-  max-width: 100% !important;
-  margin: 0 auto !important;
-  padding: 0 !important;
-  box-sizing: border-box !important;
+body .media-viewer-wrapper .media-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 /* ═══════════════════════════════════════════════════
    1. VIEW SECTION (Centered Stacked Layout Engine)
    ═══════════════════════════════════════════════════ */
-.media-viewer .mv-view-section {
-  width: 100vw !important;
-  position: relative !important;
-  left: 50% !important;
-  right: 50% !important;
-  margin-left: -50vw !important;
-  margin-right: -50vw !important;
-  background-color: #f0f7fa !important;
-  display: block !important;
-  box-sizing: border-box !important;
+body .media-viewer .mv-view-section {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  background-color: #f0f7fa;
+  display: block;
+  box-sizing: border-box;
 }
 
-/* FIXED: Changed from grid to flex column with optimized max-width to match the mock-up container exactly */
-.media-viewer .mv-view-content-box {
-  max-width: 760px !important; 
-  margin: 0 auto !important;
-  padding: 4rem 2rem !important;
-  box-sizing: border-box !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 1.5rem !important;
+body .media-viewer .mv-view-content-box {
+  max-width: 760px; 
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
-.media-viewer .mv-view-title {
-  font-size: 1.6rem !important;
-  font-weight: 700 !important;
-  color: #2b2b2b !important;
-  margin: 0 !important;
-  line-height: 1.3 !important;
-  text-align: left !important;
+body .media-viewer .mv-view-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #2b2b2b;
+  margin: 0;
+  line-height: 1.3;
+  text-align: left;
 }
 
-.media-viewer .mv-view-text {
-  font-size: 1rem !important;
-  line-height: 1.5 !important;
-  color: #333333 !important;
-  text-align: left !important;
+body .media-viewer .mv-view-text {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #333333;
+  text-align: left;
 }
 
-.media-viewer .mv-view-text p {
-  margin: 0 0 1.25rem 0 !important;
+body .media-viewer .mv-view-text p {
+  margin: 0 0 1.25rem 0;
 }
 
-.media-viewer .mv-view-text p:last-child {
-  margin-bottom: 0 !important;
+body .media-viewer .mv-view-text p:last-child {
+  margin-bottom: 0;
 }
 
-/* FIXED: Explicitly drops down into vertical flow sequence and centers perfectly */
-.media-viewer .mv-view-media {
-  display: flex !important;
-  justify-content: center !important; 
-  align-items: center !important;     
-  width: 100% !important;
-  margin: 1.5rem auto 0 auto !important;          
+body .media-viewer .mv-view-media {
+  display: flex;
+  justify-content: center; 
+  align-items: center;     
+  width: 100%;
+  margin: 1.5rem auto 0 auto;          
 }
 
-.media-viewer .mv-view-media img {
-  width: 100% !important;
-  max-width: 360px !important; /* Scaled cleanly down to match look and feel of the design layout */
-  height: auto !important;
-  object-fit: cover !important;
-  display: block !important;
-  margin: 0 auto !important;          
-  border-radius: 4px !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+body .media-viewer .mv-view-media img {
+  width: 100%;
+  max-width: 360px; 
+  height: auto;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;          
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
-.media-viewer .mv-brightcove-wrapper {
-  position: relative !important;
-  width: 100% !important;
-  max-width: 560px !important;        
-  margin: 0 auto !important;          
-  aspect-ratio: 16 / 9 !important;
-  border-radius: 8px !important;
-  overflow: hidden !important;
-  background-color: #000000 !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1) !important;
+body .media-viewer .mv-brightcove-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 560px;        
+  margin: 0 auto;          
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #000000;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
 }
 
-.media-viewer .mv-brightcove-wrapper video-js {
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
+body .media-viewer .mv-brightcove-wrapper video-js {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
 }
 
 /* ═══════════════════════════════════════════════════
    2. LIST SECTION (Asymmetric Staggered Masonry Grid)
    ═══════════════════════════════════════════════════ */
-.media-viewer .mv-list-section {
-  max-width: calc(var(--mv-max-width) * 0.70) !important; 
-  width: 70% !important;
-  margin: 0 auto !important; 
-  padding: 2rem 6rem 5rem 6rem !important; 
-  columns: 3 200px !important; 
-  column-gap: var(--mv-grid-gap) !important;
-  box-sizing: border-box !important;
+body .media-viewer .mv-list-section {
+  max-width: calc(var(--mv-max-width) * 0.70); 
+  width: 70%;
+  margin: 0 auto; 
+  padding: 2rem 6rem 5rem 6rem; 
+  columns: 3 200px; 
+  column-gap: var(--mv-grid-gap);
+  box-sizing: border-box;
 }
 
 /* Grid Cards */
-.media-viewer .mv-card {
-  display: inline-block !important;
-  break-inside: avoid !important;
-  width: 100% !important;
-  margin-bottom: var(--mv-grid-gap) !important;
-  background: transparent !important;
-  border: none !important;
-  padding: 0 !important;
-  cursor: pointer !important;
-  text-align: left !important;
-  box-sizing: border-box !important;
+body .media-viewer .mv-card {
+  display: inline-block;
+  break-inside: avoid;
+  width: 100%;
+  margin-bottom: var(--mv-grid-gap);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  box-sizing: border-box;
 }
 
-.media-viewer .mv-card-inner {
-  background: #ffffff !important;
-  border: 1px solid #dcdcdc !important;
-  border-radius: 12px !important;
-  overflow: visible !important; 
-  position: relative !important;
-  box-sizing: border-box !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+body .media-viewer .mv-card-inner {
+  background: #ffffff;
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+  overflow: visible; 
+  position: relative;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.media-viewer .mv-card:hover .mv-card-inner {
-  transform: translateY(-4px) !important;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08) !important;
+body .media-viewer .mv-card:hover .mv-card-inner {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
 }
 
 /* ACTIVE SELECTED CARD STATE */
-.media-viewer .mv-card.is-active .mv-card-inner {
-  border: 3px solid #d56161 !important;
-  box-shadow: 0 4px 12px rgba(213, 97, 97, 0.2) !important;
+body .media-viewer .mv-card.is-active .mv-card-inner {
+  border: 3px solid #d56161;
+  box-shadow: 0 4px 12px rgba(213, 97, 97, 0.2);
 }
 
-.media-viewer .mv-card-media-wrap {
-  position: relative !important;
-  width: 100% !important;
-  background-color: #f7fafc !important;
-  border-top-left-radius: 9px !important;
-  border-top-right-radius: 9px !important;
-  overflow: hidden !important; 
+body .media-viewer .mv-card-media-wrap {
+  position: relative;
+  width: 100%;
+  background-color: #f7fafc;
+  border-top-left-radius: 9px;
+  border-top-right-radius: 9px;
+  overflow: hidden; 
 }
 
-.media-viewer .mv-card-media-wrap img {
-  width: 100% !important;
-  height: auto !important;
-  display: block !important;
-  object-fit: cover !important;
+body .media-viewer .mv-card-media-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
 }
 
 /* ═══════════════════════════════════════════════════
    3. BADGES & DECORATIVE GRAPHICS
    ═══════════════════════════════════════════════════ */
-.media-viewer .mv-star-ribbon {
-  position: absolute !important;
-  top: -1px !important;
-  left: 14px !important;
-  width: 28px !important;
-  height: 38px !important;
-  background-color: #8c469f !important;
-  display: flex !important;
-  align-items: flex-start !important;
-  justify-content: center !important;
-  padding-top: 6px !important;
-  box-sizing: border-box !important;
-  clip-path: polygon(0% 0%, 100% 0%, 100% 85%, 50% 100%, 0% 85%) !important;
-  z-index: 10 !important;
+body .media-viewer .mv-star-ribbon {
+  position: absolute;
+  top: -1px;
+  left: 14px;
+  width: 28px;
+  height: 38px;
+  background-color: #8c469f;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 6px;
+  box-sizing: border-box;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 85%, 50% 100%, 0% 85%);
+  z-index: 10;
 }
 
-.media-viewer .mv-star-ribbon svg,
-.media-viewer .mv-star-ribbon svg path {
-  width: 14px !important;
-  height: 14px !important;
-  fill: #ffffff !important;
-  display: block !important;
+body .media-viewer .mv-star-ribbon svg,
+body .media-viewer .mv-star-ribbon svg path {
+  width: 14px;
+  height: 14px;
+  fill: #ffffff;
+  display: block;
 }
 
-.media-viewer .mv-duration-badge {
-  position: absolute !important;
-  top: 12px !important;
-  right: 12px !important;
-  background: rgba(0, 0, 0, 0.65) !important;
-  color: #ffffff !important;
-  padding: 3px 6px !important;
-  border-radius: 4px !important;
-  font-size: 0.75rem !important;
-  font-weight: 600 !important;
-  z-index: 8 !important;
+body .media-viewer .mv-duration-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  z-index: 8;
 }
 
-.media-viewer .mv-corner-badge {
-  position: absolute !important;
-  bottom: 12px !important; 
-  right: 14px !important;
-  width: 36px !important;
-  height: 36px !important;
-  border-radius: 50% !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  z-index: 12 !important; 
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12) !important;
+body .media-viewer .mv-corner-badge {
+  position: absolute;
+  bottom: 12px; 
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50% ;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 12; 
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
 }
 
-.media-viewer .mv-card .mv-corner-badge {
-  background-color: #eb6e6e !important;
+body .media-viewer .mv-card .mv-corner-badge {
+  background-color: #eb6e6e;
 }
 
-.media-viewer .mv-card .mv-corner-badge svg.icon-quote,
-.media-viewer .mv-card .mv-corner-badge svg.icon-quote path {
-  width: 16px !important;
-  height: 16px !important;
-  fill: #ffffff !important;
-  display: block !important;
+body .media-viewer .mv-card .mv-corner-badge svg.icon-quote,
+body .media-viewer .mv-card .mv-corner-badge svg.icon-quote path {
+  width: 16px;
+  height: 16px;
+  fill: #ffffff;
+  display: block;
 }
 
-.media-viewer .mv-video-card .mv-corner-badge {
-  background-color: #00607a !important;
-  top: 50% !important;
-  left: 50% !important;
-  bottom: auto !important;
-  right: auto !important;
-  transform: translate(-50%, -50%) !important;
-  width: 46px !important;
-  height: 46px !important;
+body .media-viewer .mv-video-card .mv-corner-badge {
+  background-color: #00607a;
+  top: 50%;
+  left: 50%;
+  bottom: auto;
+  right: auto;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
 }
 
-.media-viewer .mv-video-card .mv-corner-badge svg.icon-play,
-.media-viewer .mv-video-card .mv-corner-badge svg.icon-play path {
-  width: 20px !important;
-  height: 20px !important;
-  margin-left: 3px !important;
-  fill: #ffffff !important;
-  display: block !important;
+body .media-viewer .mv-video-card .mv-corner-badge svg.icon-play,
+body .media-viewer .mv-video-card .mv-corner-badge svg.icon-play path {
+  width: 20px;
+  height: 20px;
+  margin-left: 3px;
+  fill: #ffffff;
+  display: block;
 }
 
-.media-viewer .mv-card-content {
-  padding: 1.5rem 1.25rem 2.2rem 1.25rem !important; 
+body .media-viewer .mv-card-content {
+  padding: 1.5rem 1.25rem 2.2rem 1.25rem; 
 }
 
-.media-viewer .mv-card-content h3 {
-  font-size: 1.05rem !important;
-  font-weight: 700 !important;
-  color: #2b2b2b !important;
-  margin: 0 0 0.5rem 0 !important;
-  line-height: 1.35 !important;
+body .media-viewer .mv-card-content h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #2b2b2b;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.35;
 }
 
-.media-viewer .mv-card-content p {
-  font-size: 0.9rem !important;
-  color: #555555 !important;
-  line-height: 1.5 !important;
-  margin: 0 !important;
+body .media-viewer .mv-card-content p {
+  font-size: 0.9rem;
+  color: #555555;
+  line-height: 1.5;
+  margin: 0;
 }
 
 /* ═══════════════════════════════════════════════════
    4. RESPONSIVE BREAKPOINTS
    ═══════════════════════════════════════════════════ */
 @media (max-width: 991px) {
-  .media-viewer .mv-view-content-box {
-    padding: 3rem 1.5rem !important;
+  body .media-viewer .mv-view-content-box {
+    padding: 3rem 1.5rem;
   }
-  .media-viewer .mv-list-section {
-    width: 85% !important;
-    max-width: 100% !important;
-    padding: 2rem 3rem 4rem 3rem !important;
+  body .media-viewer .mv-list-section {
+    width: 85%;
+    max-width: 100%;
+    padding: 2rem 3rem 4rem 3rem;
   }
 }
 
 @media (max-width: 767px) {
-  .media-viewer .mv-list-section {
-    width: 90% !important;
-    columns: 2 180px !important;
-    padding: 2rem 2rem 4rem 2rem !important;
+  body .media-viewer .mv-list-section {
+    width: 90%;
+    columns: 2 180px;
+    padding: 2rem 2rem 4rem 2rem;
   }
 }
 
 @media (max-width: 479px) {
-  .media-viewer .mv-list-section {
-    width: 100% !important;
-    columns: 1 100% !important;
-    padding-left: 1.25rem !important;
-    padding-right: 1.25rem !important;
+  body .media-viewer .mv-list-section {
+    width: 100%;
+    columns: 1 100%;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
   }
 }
