@@ -224,3 +224,23 @@
     columns: 1 100%;
   }
 }
+
+/* Responsive container handling for dynamic Brightcove video insertions */
+.media-viewer .mv-brightcove-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 700px; /* Adapts cleanly inside the light blue background wrapper */
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.media-viewer .mv-brightcove-wrapper video-js,
+.media-viewer .mv-brightcove-wrapper .video-js {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
