@@ -1,0 +1,226 @@
+.media-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+/* View Section Style (Top Viewport) */
+.media-viewer .mv-view-section {
+  width: 100%;
+}
+
+/* Light Blue Container spanning across text, titles, and media wrapper */
+.media-viewer .mv-view-content-box {
+  background-color: #f0f7fa; /* Matches the exact light blue hue from your screenshot */
+  padding: 2.5rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.media-viewer .mv-view-title {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #2b2b2b;
+  margin: 0;
+  max-width: 800px;
+}
+
+.media-viewer .mv-view-text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #444444;
+  max-width: 850px;
+}
+
+.media-viewer .mv-view-text p {
+  margin: 0 0 1rem 0;
+}
+.media-viewer .mv-view-text p:last-child {
+  margin-bottom: 0;
+}
+
+.media-viewer .mv-view-media {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.media-viewer .mv-view-media img,
+.media-viewer .mv-view-media video {
+  width: 100%;
+  max-width: 450px; /* Restricts the image size nicely centered just like the screenshot */
+  height: auto;
+  max-height: 550px;
+  object-fit: contain;
+  display: block;
+  border-radius: 4px;
+}
+
+/* Staggered Grid/Masonry Columns View Layout (Bottom) */
+.media-viewer .mv-list-section {
+  columns: 3 280px;
+  column-gap: 1.25rem;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 2.5rem;
+}
+
+.media-viewer .mv-card {
+  display: inline-block;
+  break-inside: avoid;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.media-viewer .mv-card-inner {
+  background: #ffffff;
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s;
+}
+
+.media-viewer .mv-card:hover .mv-card-inner {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+}
+
+.media-viewer .mv-card.is-active .mv-card-inner {
+  border: 2.5px solid #d56161;
+  box-shadow: 0 0 0 1px #d56161;
+}
+
+.media-viewer .mv-card-media-wrap {
+  position: relative;
+  width: 100%;
+  background-color: #fbfbfb;
+}
+
+.media-viewer .mv-card-media-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Top-Left Star Ribbon Accent Banner */
+.media-viewer .mv-star-ribbon {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  width: 28px;
+  height: 34px;
+  background-color: #8c469f;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 85%, 50% 100%, 0% 85%);
+}
+
+.media-viewer .mv-star-ribbon svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Video Duration Pill Badge */
+.media-viewer .mv-duration-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Bottom-Right Layered Graphic Overlap Badge circles */
+.media-viewer .mv-corner-badge {
+  position: absolute;
+  bottom: -18px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+.media-viewer .mv-card .mv-corner-badge {
+  background-color: #eb6e6e;
+  color: #fff;
+}
+
+.media-viewer .mv-card .mv-corner-badge svg.icon-quote {
+  width: 18px;
+  height: 18px;
+}
+
+/* Center Play layout icon for Video Cards */
+.media-viewer .mv-video-card .mv-corner-badge {
+  background-color: #00607a;
+  top: 50%;
+  left: 50%;
+  bottom: auto;
+  right: auto;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+}
+
+.media-viewer .mv-video-card .mv-corner-badge svg.icon-play {
+  width: 20px;
+  height: 20px;
+  margin-left: 2px;
+}
+
+/* Card Body Typography Definitions */
+.media-viewer .mv-card-content {
+  padding: 1.25rem 1rem 1rem 1rem;
+}
+
+.media-viewer .mv-card-content h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #2b2b2b;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.35;
+}
+
+.media-viewer .mv-card-content p {
+  font-size: 0.85rem;
+  color: #616161;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Responsive columns scaling layout adjustments */
+@media (max-width: 767px) {
+  .media-viewer .mv-list-section {
+    columns: 2 180px;
+  }
+  .media-viewer .mv-view-content-box {
+    padding: 1.5rem;
+  }
+}
+@media (max-width: 479px) {
+  .media-viewer .mv-list-section {
+    columns: 1 100%;
+  }
+}
