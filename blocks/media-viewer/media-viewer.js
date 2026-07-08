@@ -1,7 +1,7 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 
 /**
- * Dynamically loads the Brightcove player script into the document if not already present
+ * Dynamically injects the Brightcove initialization script if missing
  */
 function loadBrightcoveScript(accountId, playerId) {
   const scriptId = `bc-script-${accountId}-${playerId}`;
@@ -23,19 +23,16 @@ export default function decorate(block) {
   let brightcovePlayer = 'default';
   const items = [];
   
-  // Convert rows to an array
   const rows = [...block.children];
   if (rows.length === 0) return;
 
-  // 1. Check if the first row is a configuration row
+  // 1. Process config row
   const firstRowCells = [...rows[0].children];
   const isConfigRow = firstRowCells[0]?.textContent.trim().toLowerCase() === 'configuration';
   
   let startingIndex = 0;
   if (isConfigRow) {
-    startingIndex = 1; // Content items start from the second row
-    
-    // Parse global configuration pairs (e.g., "accountId: 12345")
+    startingIndex = 1;
     firstRowCells.forEach((cell) => {
       const text = cell.textContent.trim();
       if (text.toLowerCase().startsWith('accountid:')) {
@@ -46,17 +43,16 @@ export default function decorate(block) {
     });
   }
 
-  // 2. Loop through item data rows
+  // 2. Map data items
   for (let i = startingIndex; i < rows.length; i++) {
     const cells = [...rows[i].children];
     if (cells.length >= 3) {
-      const title = cells[0].innerHTML;
-      const text = cells[1].innerHTML;
+      const title = cells[0].textContent.trim();
+      const fullText = cells[1].innerHTML;
       const imageEl = cells[2].querySelector('img');
-      const videoLinkEl = cells[3]?.querySelector('a') || cells[3]; // Grabs link object or plain video ID string text
+      const videoLinkEl = cells[3]?.querySelector('a') || cells[3];
       const isFeatured = cells[4]?.textContent.trim().toLowerCase() === 'true';
       
-      // Clean up the Video ID string from text or anchor href
       let videoId = null;
       if (videoLinkEl) {
         const videoRaw = videoLinkEl.textContent.trim();
@@ -66,13 +62,13 @@ export default function decorate(block) {
       }
 
       const tempDiv = document.createElement('div');
-      tempDiv.innerHTML = text;
+      tempDiv.innerHTML = fullText;
       const rawText = tempDiv.textContent || tempDiv.innerText;
       const textSnippet = rawText.length > 65 ? `${rawText.substring(0, 65)}...` : rawText;
 
       items.push({
-        title: cells[0].textContent.trim(),
-        fullText: text,
+        title,
+        fullText,
         textSnippet,
         imageSrc: imageEl ? imageEl.src : '',
         imageAlt: imageEl ? imageEl.alt : '',
@@ -82,25 +78,24 @@ export default function decorate(block) {
     }
   }
 
-  // Clear original DOM structure
   block.textContent = '';
   if (items.length === 0) return;
 
-  // --- View Section Setup ---
+  // 3. Build View Panel Components
   const viewSection = document.createElement('div');
-  viewSection.classList.add('mv-view-section');
+  viewSection.className = 'mv-view-section';
   
   const viewContentContainer = document.createElement('div');
-  viewContentContainer.classList.add('mv-view-content-box');
+  viewContentContainer.className = 'mv-view-content-box';
 
   const viewTitle = document.createElement('h2');
-  viewTitle.classList.add('mv-view-title');
+  viewTitle.className = 'mv-view-title';
   
   const viewText = document.createElement('div');
-  viewText.classList.add('mv-view-text');
+  viewText.className = 'mv-view-text';
   
   const viewMediaContainer = document.createElement('div');
-  viewMediaContainer.classList.add('mv-view-media');
+  viewMediaContainer.className = 'mv-view-media';
 
   viewContentContainer.append(viewTitle, viewText, viewMediaContainer);
   viewSection.append(viewContentContainer);
@@ -112,7 +107,7 @@ export default function decorate(block) {
 
     if (item.videoId && brightcoveAccount) {
       const videoWrapper = document.createElement('div');
-      videoWrapper.classList.add('mv-brightcove-wrapper');
+      videoWrapper.className = 'mv-brightcove-wrapper';
 
       const videoEl = document.createElement('video-js');
       videoEl.setAttribute('data-video-id', item.videoId);
@@ -127,11 +122,9 @@ export default function decorate(block) {
 
       try {
         await loadBrightcoveScript(brightcoveAccount, brightcovePlayer);
-        if (window.bc) {
-          window.bc(videoEl);
-        }
+        if (window.bc) window.bc(videoEl);
       } catch (err) {
-        console.error('Brightcove script loading failed:', err);
+        console.error('Brightcove failed:', err);
       }
     } else if (item.imageSrc) {
       const optimizedPic = createOptimizedPicture(item.imageSrc, item.imageAlt || item.title, false, [{ width: '1000' }]);
@@ -139,21 +132,21 @@ export default function decorate(block) {
     }
   };
 
-  // --- List Section Setup ---
+  // 4. Build List Selection Grid Elements
   const listSection = document.createElement('div');
-  listSection.classList.add('mv-list-section');
+  listSection.className = 'mv-list-section';
 
   items.forEach((item) => {
     const card = document.createElement('button');
-    card.classList.add('mv-card');
+    card.className = 'mv-card';
     if (item.videoId) card.classList.add('mv-video-card');
     if (item.isFeatured) card.classList.add('mv-featured-card');
 
     const cardInner = document.createElement('div');
-    cardInner.classList.add('mv-card-inner');
+    cardInner.className = 'mv-card-inner';
 
     const mediaWrap = document.createElement('div');
-    mediaWrap.classList.add('mv-card-media-wrap');
+    mediaWrap.className = 'mv-card-media-wrap';
 
     if (item.imageSrc) {
       const thumbPic = createOptimizedPicture(item.imageSrc, item.imageAlt || item.title, false, [{ width: '400' }]);
@@ -162,20 +155,20 @@ export default function decorate(block) {
 
     if (item.isFeatured) {
       const starRibbon = document.createElement('div');
-      starRibbon.classList.add('mv-star-ribbon');
+      starRibbon.className = 'mv-star-ribbon';
       starRibbon.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`;
       mediaWrap.append(starRibbon);
     }
 
     if (item.videoId) {
       const durationBadge = document.createElement('div');
-      durationBadge.classList.add('mv-duration-badge');
+      durationBadge.className = 'mv-duration-badge';
       durationBadge.textContent = '0:26';
       mediaWrap.append(durationBadge);
     }
 
     const cornerBadge = document.createElement('div');
-    cornerBadge.classList.add('mv-corner-badge');
+    cornerBadge.className = 'mv-corner-badge';
     if (item.videoId) {
       cornerBadge.innerHTML = `<svg viewBox="0 0 24 24" class="icon-play" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`;
     } else {
@@ -184,7 +177,7 @@ export default function decorate(block) {
     mediaWrap.append(cornerBadge);
 
     const contentWrap = document.createElement('div');
-    contentWrap.classList.add('mv-card-content');
+    contentWrap.className = 'mv-card-content';
     
     const cardTitle = document.createElement('h3');
     cardTitle.textContent = item.title;
