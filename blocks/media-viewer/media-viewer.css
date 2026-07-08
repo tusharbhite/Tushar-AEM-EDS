@@ -1,3 +1,4 @@
+/* Main Component Container */
 .media-viewer {
   display: flex;
   flex-direction: column;
@@ -5,21 +6,43 @@
   max-width: 1200px;
   margin: 2rem auto;
   padding: 0 1.5rem;
+  box-sizing: border-box;
 }
 
-/* View Section Style (Top Viewport) */
+/* ==========================================================================
+   1. VIEW SECTION (Top Content Pane)
+   ========================================================================== */
 .media-viewer .mv-view-section {
   width: 100%;
 }
 
-/* Light Blue Container spanning across text, titles, and media wrapper */
+/* Edge-to-edge light blue breakout container */
 .media-viewer .mv-view-content-box {
-  background-color: #f0f7fa; /* Matches the exact light blue hue from your screenshot */
-  padding: 2.5rem;
-  border-radius: 12px;
+  background-color: #f0f7fa;
+  
+  /* Breaks out of parent container to fill full browser window width */
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  
+  /* Internal spacing and alignment resetting */
+  padding: 3rem 1.5rem;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  align-items: center; 
   gap: 1.5rem;
+}
+
+/* Constrain text elements and media wrapper inside the full-width strip */
+.media-viewer .mv-view-title,
+.media-viewer .mv-view-text,
+.media-viewer .mv-view-media {
+  width: 100%;
+  max-width: 850px;
 }
 
 .media-viewer .mv-view-title {
@@ -27,34 +50,32 @@
   font-weight: 700;
   color: #2b2b2b;
   margin: 0;
-  max-width: 800px;
 }
 
 .media-viewer .mv-view-text {
   font-size: 1.05rem;
   line-height: 1.6;
   color: #444444;
-  max-width: 850px;
 }
 
 .media-viewer .mv-view-text p {
   margin: 0 0 1rem 0;
 }
+
 .media-viewer .mv-view-text p:last-child {
   margin-bottom: 0;
 }
 
 .media-viewer .mv-view-media {
-  width: 100%;
   display: flex;
   justify-content: center;
   margin-top: 1rem;
 }
 
-.media-viewer .mv-view-media img,
-.media-viewer .mv-view-media video {
+/* Standard Featured Image adjustments */
+.media-viewer .mv-view-media img {
   width: 100%;
-  max-width: 450px; /* Restricts the image size nicely centered just like the screenshot */
+  max-width: 450px;
   height: auto;
   max-height: 550px;
   object-fit: contain;
@@ -62,7 +83,29 @@
   border-radius: 4px;
 }
 
-/* Staggered Grid/Masonry Columns View Layout (Bottom) */
+/* Brightcove Responsive Video Embed Overrides */
+.media-viewer .mv-brightcove-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.media-viewer .mv-brightcove-wrapper video-js,
+.media-viewer .mv-brightcove-wrapper .video-js {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ==========================================================================
+   2. LIST SECTION (Bottom Asymmetric Grid Layout)
+   ========================================================================== */
 .media-viewer .mv-list-section {
   columns: 3 280px;
   column-gap: 1.25rem;
@@ -70,6 +113,7 @@
   padding-top: 2.5rem;
 }
 
+/* Structural Card Wrapper */
 .media-viewer .mv-card {
   display: inline-block;
   break-inside: avoid;
@@ -95,11 +139,13 @@
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
 }
 
+/* Active Highlight Ring Border Style */
 .media-viewer .mv-card.is-active .mv-card-inner {
   border: 2.5px solid #d56161;
   box-shadow: 0 0 0 1px #d56161;
 }
 
+/* Thumbnail wrapper with badge foundations */
 .media-viewer .mv-card-media-wrap {
   position: relative;
   width: 100%;
@@ -113,7 +159,11 @@
   object-fit: cover;
 }
 
-/* Top-Left Star Ribbon Accent Banner */
+/* ==========================================================================
+   3. OVERLAY BADGES & DECORATIVE ICONS
+   ========================================================================== */
+
+/* Top-Left Purple Star Ribbon */
 .media-viewer .mv-star-ribbon {
   position: absolute;
   top: 0;
@@ -126,6 +176,7 @@
   justify-content: center;
   padding-top: 4px;
   clip-path: polygon(0% 0%, 100% 0%, 100% 85%, 50% 100%, 0% 85%);
+  z-index: 3;
 }
 
 .media-viewer .mv-star-ribbon svg {
@@ -133,7 +184,7 @@
   height: 14px;
 }
 
-/* Video Duration Pill Badge */
+/* Video Duration Badge (Top Right) */
 .media-viewer .mv-duration-badge {
   position: absolute;
   top: 10px;
@@ -145,9 +196,10 @@
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.5px;
+  z-index: 2;
 }
 
-/* Bottom-Right Layered Graphic Overlap Badge circles */
+/* Circular Floating Corner Badge */
 .media-viewer .mv-corner-badge {
   position: absolute;
   bottom: -18px;
@@ -159,9 +211,10 @@
   align-items: center;
   justify-content: center;
   z-index: 2;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
 }
 
+/* Image Card: Pink Quote Circle Styles */
 .media-viewer .mv-card .mv-corner-badge {
   background-color: #eb6e6e;
   color: #fff;
@@ -172,7 +225,7 @@
   height: 18px;
 }
 
-/* Center Play layout icon for Video Cards */
+/* Video Card: Teal Centered Play Button Styles */
 .media-viewer .mv-video-card .mv-corner-badge {
   background-color: #00607a;
   top: 50%;
@@ -190,7 +243,7 @@
   margin-left: 2px;
 }
 
-/* Card Body Typography Definitions */
+/* Card Typography Content Blocks */
 .media-viewer .mv-card-content {
   padding: 1.25rem 1rem 1rem 1rem;
 }
@@ -210,37 +263,20 @@
   margin: 0;
 }
 
-/* Responsive columns scaling layout adjustments */
+/* ==========================================================================
+   4. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
 @media (max-width: 767px) {
   .media-viewer .mv-list-section {
     columns: 2 180px;
   }
   .media-viewer .mv-view-content-box {
-    padding: 1.5rem;
+    padding: 2rem 1rem;
   }
 }
+
 @media (max-width: 479px) {
   .media-viewer .mv-list-section {
     columns: 1 100%;
   }
-}
-
-/* Responsive container handling for dynamic Brightcove video insertions */
-.media-viewer .mv-brightcove-wrapper {
-  position: relative;
-  width: 100%;
-  max-width: 700px; /* Adapts cleanly inside the light blue background wrapper */
-  aspect-ratio: 16 / 9;
-  border-radius: 8px;
-  overflow: hidden;
-  background-color: #000;
-}
-
-.media-viewer .mv-brightcove-wrapper video-js,
-.media-viewer .mv-brightcove-wrapper .video-js {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100% !important;
-  height: 100% !important;
 }
