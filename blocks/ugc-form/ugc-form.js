@@ -1,3 +1,5 @@
+// @import url('./ugc-form.css');
+
 function validateField(input) {
   const wrapper = input.closest('.ugc-form-field-wrapper');
   if (!wrapper) return false;
@@ -6,7 +8,7 @@ function validateField(input) {
   const value = input.value.trim();
   const labelText = wrapper.querySelector('strong')?.textContent.replace('*', '').trim() || 'This field';
   
-  // 1. Required field checking
+  // 1. Required field validation
   if (input.required && !value) {
     wrapper.classList.add('has-error');
     if (!errorMsg) {
@@ -18,7 +20,7 @@ function validateField(input) {
     return false;
   }
 
-  // 2. Character length restriction checking
+  // 2. Character length limit validation
   const maxLimit = input.dataset.maxlength;
   if (maxLimit && value.length > parseInt(maxLimit, 10)) {
     wrapper.classList.add('has-error');
@@ -31,7 +33,7 @@ function validateField(input) {
     return false;
   }
 
-  // Clear tracking styles if conditions are met
+  // Clear tracking styles if validations pass
   wrapper.classList.remove('has-error');
   if (errorMsg) errorMsg.remove();
   return true;
@@ -207,13 +209,12 @@ export default function decorate(block) {
   requiredNote.innerHTML = '<em>All fields are required.</em>';
   form.appendChild(requiredNote);
 
-  // Standard Form Fields
+  // Core Fields Creation
   form.appendChild(createField('First name', 'firstName', 'text', true));
   form.appendChild(createField('Last name', 'lastName', 'text', true, 'We will not display your last name'));
   form.appendChild(createField('Email address', 'email', 'email', true));
   form.appendChild(createField('Write your story', 'story', 'textarea', true, '(500 character limit)', 500));
 
-  // Before Submit Info Section
   if (config['before-submit']) {
     const info = document.createElement('div');
     info.className = 'ugc-form-info';
@@ -221,7 +222,7 @@ export default function decorate(block) {
     form.appendChild(info);
   }
 
-  // File Upload Segment
+  // File Upload Dynamic Segment
   if (config['upload-instructions']) {
     const uploadGroup = document.createElement('div');
     uploadGroup.className = 'ugc-form-upload-group';
@@ -249,7 +250,7 @@ export default function decorate(block) {
     form.appendChild(uploadGroup);
   }
 
-  // Terms Checkbox
+  // Consent Segment
   if (config['checkbox-text']) {
     const consentGroup = document.createElement('div');
     consentGroup.className = 'ugc-form-consent';
@@ -277,7 +278,7 @@ export default function decorate(block) {
   
   block.appendChild(form);
 
-  // Bottom Accordion Legal Terms
+  // Accordion Drawer Injection
   if (config['terms-accordion-title'] && config['terms-accordion-content']) {
     const accordion = document.createElement('details');
     accordion.className = 'ugc-form-terms-accordion';
