@@ -1,0 +1,272 @@
+/* Base Container Layout */
+.ugc-form.block,
+.ugc-form-container {
+  font-family: Arial, sans-serif;
+  max-width: 600px;
+  margin: 0 auto;
+  color: #333333;
+}
+
+.ugc-form-title {
+  color: #005A87;
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.ugc-form-description,
+.ugc-form-required-note {
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+/* Individual Form Fields */
+.ugc-form-field-wrapper {
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ugc-form-field-wrapper label {
+  color: #005A87;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.ugc-form-field-wrapper .field-extra-text {
+  color: #333333;
+  font-weight: normal;
+}
+
+.ugc-form-field-wrapper input[type="text"],
+.ugc-form-field-wrapper input[type="email"],
+.ugc-form-field-wrapper textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #333333;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 16px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ugc-form-field-wrapper textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Form Fields Error Validation Styles */
+.ugc-form-field-wrapper.has-error input[type="text"],
+.ugc-form-field-wrapper.has-error input[type="email"],
+.ugc-form-field-wrapper.has-error textarea {
+  border: 1px solid #B42442;
+  background-color: #FFFBFB;
+}
+
+.ugc-form-field-wrapper .ugc-error-message {
+  color: #B42442;
+  font-size: 14px;
+  margin-top: 6px;
+  display: block;
+  font-weight: normal;
+}
+
+/* Before Submit Text Block */
+.ugc-form-info {
+  margin-top: 24px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.ugc-form-info strong {
+  color: #005A87;
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Dynamic Media Upload Section */
+.ugc-form-upload-group {
+  margin-top: 24px;
+  font-size: 14px;
+}
+
+.ugc-upload-instructions-text strong {
+  color: #005A87;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ugc-upload-rows-wrapper {
+  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ugc-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ugc-preview-box {
+  width: 64px;
+  height: 64px;
+  border: 2px solid #D1D1D1;
+  background-color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ugc-preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ugc-video-preview-icon {
+  font-size: 24px;
+}
+
+.ugc-upload-controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ugc-file-label {
+  margin: 0;
+  font-weight: bold;
+  color: #333333;
+}
+
+.ugc-file-name-link {
+  color: #005A87;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ugc-file-name-link:hover {
+  text-decoration: underline;
+}
+
+.ugc-file-name-link .external-icon {
+  font-size: 12px;
+}
+
+.ugc-remove-media-btn {
+  background-color: #EAEAEA;
+  border: 1px solid #333333;
+  color: #333333;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ugc-add-more {
+  background-color: #EAEAEA;
+  border: 1px solid #333333;
+  color: #333333;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 8px;
+  margin-bottom: 24px;
+}
+
+.ugc-remove-media-btn:hover,
+.ugc-add-more:hover {
+  background-color: #DFDFDF;
+}
+
+/* User Agreement Checkbox Section */
+.ugc-form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.ugc-form-consent input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.ugc-form-consent label {
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+/* Submission Button Action */
+.ugc-form-submit {
+  background-color: #005A87;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 32px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 30px;
+}
+
+.ugc-form-submit:hover {
+  background-color: #004466;
+}
+
+/* Legal Conditions Accordion Drawer */
+.ugc-form-terms-accordion {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: #F0F6F9;
+  border-top: 1px solid #D1E1EB;
+  border-bottom: 1px solid #D1E1EB;
+}
+
+.ugc-form-terms-accordion summary {
+  padding: 16px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  color: #333333;
+  font-size: 14px;
+}
+
+.ugc-form-terms-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.ugc-form-terms-accordion summary::after {
+  content: '\2212';
+  font-weight: bold;
+  font-size: 18px;
+  color: #005A87;
+}
+
+.ugc-form-terms-accordion:not([open]) summary::after {
+  content: '\002B';
+}
+
+.ugc-form-terms-accordion .accordion-content {
+  padding: 0 16px 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #555555;
+}
